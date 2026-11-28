@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slop Commander: a two-panel file manager for macOS</title>
+<meta name="description" content="A native two-panel file manager for macOS in the spirit of Norton Commander and FAR: tabs, git, a viewer, a command line and archives as folders.">
+<meta name="theme-color" content="#4cbfd8">
+<meta property="og:title" content="Slop Commander">
+<meta property="og:description" content="A native two-panel file manager for macOS, in the spirit of Norton Commander and FAR.">
+<meta property="og:image" content="https://slopcommander.xyz/img/panels.png">
+<meta property="og:url" content="https://slopcommander.xyz/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="preload" href="fonts/JetBrainsMono-Bold.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body id="top">
+
+<header class="menubar">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="">Slop Commander</a>
+  <a class="optional" href="#tour">Screenshots</a>
+  <a href="#download">Download</a>
+  <a href="https://slopviewer.xyz/">Slop Viewer</a>
+</header>
+
+<main>
+
+<section class="frame active" aria-labelledby="name">
+  <span class="title">Slop Commander</span>
+  <div class="hero">
+    <div>
+      <h1 id="name">Slop Commander<small>for macOS 14 and later</small></h1>
+      <p class="lede">Two panels, the keyboard and everything in reach: a file manager in the spirit of Norton Commander and FAR, written in AppKit, with git built in.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/iviv/slopcommander.xyz/releases/latest/download/Slop-Commander.zip">Download</a>
+        <span class="meta">0.1.0 · Apple silicon · 1.7 MB</span>
+      </div>
+      <p class="pair">Works best with <a href="#pair">Slop Viewer</a>, which draws its Markdown.</p>
+    </div>
+    <img class="icon" src="img/icon.png" width="168" height="168" alt="The Slop Commander icon: two panels of file names, one with the cursor bar">
+  </div>
+</section>
+
+<figure class="shot lead-shot">
+  <img src="img/panels.png" width="1600" height="732" alt="Two navy panels in the Classic Blue theme: a Go project on the left with git badges and the branch in the footer, Downloads on the right with four pictures marked in yellow.">
+  <figcaption class="caption">
+    <h3>Two panels, each with tabs</h3>
+    <p>Each panel keeps its own tabs, history, sort and view. In a repository every name gets its git status, a folder shows a dot when something inside changed, and the footer has the branch and what is waiting to push.</p>
+    <p>Mark files as in FAR: <kbd>Insert</kbd>, <kbd>⇧↑</kbd> <kbd>⇧↓</kbd>, or <kbd>+</kbd> with a mask such as <code>*.png</code>. The footer adds them up.</p>
+    <p class="keys"><kbd>Tab</kbd> other panel · <kbd>⌘T</kbd> new tab · <kbd>⌘U</kbd> swap</p>
+  </figcaption>
+</figure>
+
+<section class="frame" id="tour" aria-label="Screenshots">
+  <span class="title">Screenshots</span>
+  <div class="tour">
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Views and themes</h3>
+        <p>Details, List, Small Icons or Large Icons, per tab; Large Icons show thumbnails of pictures and documents.</p>
+        <p>The themes are Classic Blue, the system look, or any of mdv's fifteen, in light and dark. This is Solarized.</p>
+        <p class="keys"><kbd>⌘1</kbd> … <kbd>⌘4</kbd> views · <kbd>F9</kbd> settings</p>
+      </figcaption>
+      <div class="shot"><img src="img/views.png" width="1600" height="732" loading="lazy" alt="Solarized light theme: the project in List view on the left, Downloads in Large Icons on the right with thumbnails of four sea pictures, a PDF and a Markdown file."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>The viewer</h3>
+        <p>F3 shows the file under the cursor over both panels: a Quick Look preview, text with line numbers, hex, or, for a file with changes, its diff against the last commit.</p>
+        <p><kbd>←</kbd> <kbd>→</kbd> step through the folder while the panel's cursor follows.</p>
+        <p class="keys"><kbd>F3</kbd> view · <kbd>⌃Q</kbd> quick view · <kbd>F4</kbd> edit</p>
+      </figcaption>
+      <div class="shot"><img src="img/viewer.png" width="1600" height="867" loading="lazy" alt="The F3 viewer in the Tokyo Night theme showing the diff of main.go: an import and a --json flag added."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>A command line under the panels</h3>
+        <p>Runs your shell in the panel's folder, with your PATH and aliases. The output streams over the panels; <kbd>⌘O</kbd> flips back to them. <code>cd</code> moves the panel, <kbd>⌃↩</kbd> puts the name under the cursor on the line.</p>
+        <p class="keys"><kbd>:</kbd> or <kbd>⌘E</kbd> open · <kbd>⌃C</kbd> stop</p>
+      </figcaption>
+      <div class="shot"><img src="img/command-line.png" width="1600" height="813" loading="lazy" alt="Command output in the Nord theme: git status, git log and wc run in the project folder."></div>
+    </figure>
+
+    <figure>
+      <figcaption class="caption">
+        <h3>Commit, push and pull</h3>
+        <p>Tick the changes to commit and read each one's diff first. A partial commit leaves the rest staged as it was.</p>
+        <p>Pull only fast-forwards. Push sets up the remote branch for a new one. Branches switch from the footer.</p>
+        <p class="keys"><kbd>⌥⌘K</kbd> commit · <kbd>⇧⌘K</kbd> push · <kbd>⌃⌘K</kbd> pull</p>
+      </figcaption>
+      <div class="shot"><img src="img/commit.png" width="1600" height="1084" loading="lazy" alt="The commit sheet in the GitHub light theme: three changes ticked, the README's diff below them and an empty message field."></div>
+    </figure>
+
+  </div>
+</section>
+
+<section class="frame" id="features" aria-label="More">
+  <span class="title">More</span>
+  <table class="listing">
+    <thead><tr><th>Name</th><th>What it does</th><th>Key</th></tr></thead>
+    <tbody>
+      <tr><td>Archives</td><td>zip, tar.gz, 7z, rar, iso and more open as folders. Nothing is unpacked next to them.</td><td><kbd>↩</kbd></td></tr>
+      <tr><td>Find Files</td><td>By name or mask, and optionally by text inside. Results stream in.</td><td><kbd>F7</kbd></td></tr>
+      <tr><td>Compare</td><td>Marks what is only on one side, newer, older, or the same date with another size.</td><td><kbd>⇧F2</kbd></td></tr>
+      <tr><td>Palette</td><td>Every command, favourites, recent folders and the subfolders here, matched as you type.</td><td><kbd>⌘K</kbd></td></tr>
+      <tr><td>Search</td><td>Jumps to names as you type, with masks and several patterns at once.</td><td><kbd>/</kbd></td></tr>
+      <tr><td>Sizes</td><td>Adds up a folder in the background.</td><td><kbd>Space</kbd></td></tr>
+      <tr><td>Edit</td><td>Opens the file in VS Code, Zed, Sublime Text, BBEdit, any app, or <code>$EDITOR</code> in a terminal.</td><td><kbd>F4</kbd></td></tr>
+      <tr><td>Breadcrumbs</td><td>Click a folder in the path to go there, or the end to type a path with Tab completion.</td><td></td></tr>
+      <tr><td>sloc</td><td>Opens a file or folder in a new tab from the terminal: <code>sloc ~/src</code>.</td><td></td></tr>
+      <tr><td>Sessions</td><td>Tabs, pinned tabs, cursors and panel widths come back on the next launch.</td><td></td></tr>
+    </tbody>
+  </table>
+  <p class="limits">Not yet: copy, move, rename and delete. Until they arrive, Slop Commander only reads, except for git, editing (F4), new files (⇧F4) and the command line, each on your command.</p>
+</section>
+
+<section class="frame dialog" id="download" aria-labelledby="download-title">
+  <span class="title">Download</span>
+  <div class="download-head">
+    <div>
+      <h2 id="download-title">Slop Commander 0.1.0</h2>
+      <p class="meta">macOS 14 or later · Apple silicon · 1.7 MB zip</p>
+    </div>
+    <a class="button" href="https://github.com/iviv/slopcommander.xyz/releases/latest/download/Slop-Commander.zip">Download</a>
+  </div>
+  <ol>
+    <li>Unzip it and move <strong>Slop Commander</strong> to Applications.</li>
+    <li>It's signed ad hoc, not notarized by Apple, so macOS stops the first launch. Clear the download flag:
+      <pre><code>xattr -dr com.apple.quarantine "/Applications/Slop Commander.app"</code></pre>
+      or open it once, then choose Open Anyway in System Settings › Privacy &amp; Security.</li>
+    <li>For the <code>sloc</code> command, link it from a folder on your PATH:
+      <pre><code>ln -s "/Applications/Slop Commander.app/Contents/SharedSupport/sloc" ~/.local/bin/sloc</code></pre></li>
+  </ol>
+  <p class="note">Every release: <a href="https://github.com/iviv/slopcommander.xyz/releases">github.com/iviv/slopcommander.xyz/releases</a></p>
+</section>
+
+<section class="frame" id="pair" aria-labelledby="sibling-title">
+  <span class="title">Works best with</span>
+  <div class="sibling">
+    <img src="img/mdv-icon.png" width="96" height="96" alt="The mdv icon: a page with M and a down arrow">
+    <div>
+      <h2 id="sibling-title">Slop Viewer (mdv)</h2>
+      <p>Browse with Slop Commander, read with mdv. The two were made side by side:</p>
+      <ul>
+        <li>Quick view and F3's preview draw Markdown with mdv's Quick Look extension, math and diagrams included.</li>
+        <li><kbd>⌥F3</kbd> and the toolbar's Open with mdv send the file under the cursor to mdv, or a folder to its files sidebar.</li>
+        <li>The panels wear mdv's theme and change when you change it there, so a file looks the same in both.</li>
+        <li><code>sloc</code> opens a folder here, <code>mdv</code> opens a file there.</li>
+      </ul>
+      <p><a href="https://slopviewer.xyz/">slopviewer.xyz</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Slop Commander · made with AppKit and Swift 6 · the screenshots show made-up files
+</footer>
+
+</main>
+
+<nav class="keybar" aria-label="Sections">
+  <a href="#top"><span class="n">1</span><span class="l">Top</span></a>
+  <a href="#tour"><span class="n">2</span><span class="l">Shots</span></a>
+  <a href="#features"><span class="n">3</span><span class="l">More</span></a>
+  <a href="#download"><span class="n">4</span><span class="l">Download</span></a>
+  <a href="https://slopviewer.xyz/"><span class="n">5</span><span class="l">Viewer</span></a>
+  <span class="cell" aria-hidden="true"><span class="n">6</span></span>
+  <span class="cell" aria-hidden="true"><span class="n">7</span></span>
+  <span class="cell" aria-hidden="true"><span class="n">8</span></span>
+  <span class="cell" aria-hidden="true"><span class="n">9</span></span>
+  <a href="https://github.com/iviv/slopcommander.xyz/releases"><span class="n">10</span><span class="l">Releases</span></a>
+</nav>
+
+</body>
+</html>
